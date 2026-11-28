@@ -12,6 +12,14 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
   const next = sanitizeNextPath(searchParams.get('next'));
+  const oauthError = searchParams.get('error');
+  const errorDescription = searchParams.get('error_description');
+
+  if (oauthError) {
+    console.error('OAuth Callback Error:', oauthError, errorDescription);
+    const reason = encodeURIComponent(errorDescription || oauthError);
+    return NextResponse.redirect(`${origin}/login?error=auth_callback_failed&details=${reason}`);
+  }
 
   if (code) {
     const supabase = await createClient();
@@ -45,26 +53,31 @@ export async function GET(request: Request) {
               name: fallbackName,
               identifier: '-',
               id_type: 'NIM',
-              department: 'Belum diisi',
+              department: 'Mahasiswa PNUP',
               phone: '-',
               avatar_bg: 'bg-blue-600',
               avatar_url: avatarUrl,
               email_personal: user.email ?? '',
               must_change_password: false,
               profile_completed: false,
+              ktm_verified: false,
               is_active: true,
             },
             { onConflict: 'id' }
           );
           if (upsertErr) {
-            console.warn('Auth callback profile upsert warning:', upsertErr.message);
+            console.error('Auth callback profile upsert error:', upsertErr);
           }
         }
       }
 
       return NextResponse.redirect(`${origin}${next}`);
+    } else {
+      console.error('exchangeCodeForSession error:', error.message);
+      const reason = encodeURIComponent(error.message);
+      return NextResponse.redirect(`${origin}/login?error=auth_callback_failed&details=${reason}`);
     }
   }
 
-  return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);
+  return NextResponse.redirect(`${origin}/login?error=auth_callback_failed&details=code_missing`);
 }

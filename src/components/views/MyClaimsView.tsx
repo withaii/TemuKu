@@ -112,9 +112,9 @@ export default function MyClaimsView() {
   };
 
   return (
-    <div className="flex-1 p-4 space-y-4 lg:mx-auto lg:max-w-4xl">
+    <div className="flex-1 p-4 space-y-4 lg:w-full lg:max-w-none lg:p-0">
       {currentUser && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 space-y-3 lg:rounded-2xl lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E] lg:p-6">
           <div className="flex items-center gap-3">
             {currentUser.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -141,13 +141,13 @@ export default function MyClaimsView() {
             </div>
           </div>
 
-          <div className="bg-slate-50 rounded-2xl border border-slate-200 divide-y divide-slate-200">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 divide-y divide-slate-200 lg:bg-[#FFFBF2] lg:border-2 lg:border-[#1E1E1E] lg:divide-[#1E1E1E]">
             <div className="flex items-center gap-2 px-3 py-2 text-xs text-slate-800">
-              <Mail className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+              <Mail className="w-3.5 h-3.5 text-blue-700 shrink-0 lg:text-[#1E1E1E]" />
               <span className="truncate">{currentUser.emailPersonal || 'Email belum diisi'}</span>
             </div>
             <div className="flex items-center gap-2 px-3 py-2 text-xs text-slate-800">
-              <Phone className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+              <Phone className="w-3.5 h-3.5 text-blue-700 shrink-0 lg:text-[#1E1E1E]" />
               <span className="truncate">
                 {currentUser.phone && currentUser.phone !== '-'
                   ? currentUser.phone
@@ -159,7 +159,7 @@ export default function MyClaimsView() {
           <button
             type="button"
             onClick={() => router.push('/akun/pengaturan')}
-            className="w-full min-h-11 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95"
+            className="w-full min-h-11 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
           >
             <KeyRound className="w-3.5 h-3.5" /> Pengaturan Akun
           </button>
@@ -186,12 +186,12 @@ export default function MyClaimsView() {
         <h2 className="text-sm font-black text-slate-900">Riwayat</h2>
       </div>
 
-      <div className="grid grid-cols-3 gap-1 bg-slate-200 p-1 rounded-xl">
+      <div className="grid grid-cols-3 gap-1 bg-slate-200 p-1 rounded-xl lg:bg-[#FFFBF2] lg:border-2 lg:border-[#1E1E1E] lg:p-1.5 lg:shadow-[3px_3px_0_#1E1E1E]">
         <button
           type="button"
           onClick={() => selectTab('LAPORAN')}
           className={`min-h-11 py-2 rounded-lg text-[11px] font-bold transition ${
-            tab === 'LAPORAN' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-700'
+            tab === 'LAPORAN' ? 'bg-white text-blue-800 shadow-sm lg:bg-[#FFE58F] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-700 lg:text-[#1E1E1E]'
           }`}
         >
           Laporan ({myReportedItems.length})
@@ -200,7 +200,7 @@ export default function MyClaimsView() {
           type="button"
           onClick={() => selectTab('KLAIM')}
           className={`min-h-11 py-2 rounded-lg text-[11px] font-bold transition ${
-            tab === 'KLAIM' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-700'
+            tab === 'KLAIM' ? 'bg-white text-blue-800 shadow-sm lg:bg-[#FFE58F] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-700 lg:text-[#1E1E1E]'
           }`}
         >
           Klaim ({myClaims.length})
@@ -209,7 +209,7 @@ export default function MyClaimsView() {
           type="button"
           onClick={() => selectTab('NOTIFIKASI')}
           className={`min-h-11 py-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${
-            tab === 'NOTIFIKASI' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-700'
+            tab === 'NOTIFIKASI' ? 'bg-white text-blue-800 shadow-sm lg:bg-[#FFE58F] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-700 lg:text-[#1E1E1E]'
           }`}
         >
           <span>Notifikasi</span>
@@ -226,8 +226,8 @@ export default function MyClaimsView() {
       {tab === 'LAPORAN' && (
         <>
           {myReportedItems.length === 0 ? (
-            <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-slate-200 shadow-sm space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto">
+            <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-slate-200 shadow-sm space-y-3 lg:rounded-2xl lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E]">
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto lg:bg-[#CFE8FF] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]">
                 <Package className="w-7 h-7 stroke-[1.75]" />
               </div>
               <div>
@@ -239,7 +239,7 @@ export default function MyClaimsView() {
               <button
                 type="button"
                 onClick={() => router.push('/lapor')}
-                className="min-h-11 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs"
+                className="min-h-11 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-xs lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
               >
                 + Buat Laporan Baru
               </button>

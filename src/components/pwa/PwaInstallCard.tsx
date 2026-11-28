@@ -122,10 +122,10 @@ export default function PwaInstallCard() {
     <div className="px-4 pt-2">
       <section
         aria-labelledby="pwa-install-title"
-        className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4"
+        className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E] lg:p-5"
       >
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 lg:bg-[#FFE58F] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]">
             {env.ios ? (
               <Share className="w-5 h-5" aria-hidden="true" />
             ) : (
@@ -154,7 +154,7 @@ export default function PwaInstallCard() {
                 type="button"
                 onClick={handleInstall}
                 disabled={installing}
-                className="mt-2.5 min-h-11 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 flex items-center gap-1.5"
+                className="mt-2.5 min-h-11 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 flex items-center gap-1.5 lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
               >
                 <Download className="w-3.5 h-3.5" />
                 {installing ? 'Memproses...' : 'Pasang Sekarang'}
@@ -169,7 +169,7 @@ export default function PwaInstallCard() {
                     'info'
                   );
                 }}
-                className="mt-2.5 min-h-11 px-3.5 py-2 rounded-xl border border-blue-600 bg-blue-50 text-blue-800 text-xs font-bold transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 flex items-center gap-1.5"
+                className="mt-2.5 min-h-11 px-3.5 py-2 rounded-xl border border-blue-600 bg-blue-50 text-blue-800 text-xs font-bold transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 flex items-center gap-1.5 lg:bg-[#CFE8FF] lg:hover:bg-[#B8DCFF] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
               >
                 <Download className="w-3.5 h-3.5" /> Petunjuk Pemasangan
               </button>

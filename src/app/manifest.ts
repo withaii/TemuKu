@@ -4,9 +4,9 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Campus Lost & Found',
-    short_name: 'Lost & Found',
-    description: 'Sistem Informasi Kehilangan & Temuan Barang Kampus',
+    name: 'TemuKu',
+    short_name: 'TemuKu',
+    description: 'Sistem Informasi Kehilangan & Temuan Barang Kampus PNUP',
     lang: 'id',
     dir: 'ltr',
     start_url: '/',

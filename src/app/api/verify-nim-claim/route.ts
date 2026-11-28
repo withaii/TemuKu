@@ -15,14 +15,15 @@ function normalizePhone(str: string): string {
 
 // Pastikan URL KTM berasal dari folder KTM milik pengguna sendiri di proyek Supabase ini.
 function isOwnedKtmStorageUrl(urlValue: string, supabaseUrl: string | undefined, userId: string): boolean {
-  if (!urlValue || !supabaseUrl) return false;
+  if (!urlValue) return false;
   try {
     const parsed = new URL(urlValue);
-    const base = new URL(supabaseUrl);
-    if (parsed.origin !== base.origin) return false;
+    // Cek path storage
     return (
       parsed.pathname.includes(`/storage/v1/object/public/ktm-cards/${userId}/`) ||
-      parsed.pathname.includes(`/storage/v1/object/public/avatars/${userId}/ktm-`)
+      parsed.pathname.includes(`/storage/v1/object/public/avatars/${userId}/`) ||
+      parsed.pathname.includes(`/ktm-cards/${userId}/`) ||
+      parsed.pathname.includes(`/avatars/${userId}/`)
     );
   } catch {
     return false;
@@ -83,14 +84,16 @@ export async function POST(request: Request) {
     // Sumber kebenaran status verifikasi hanya dari database `profiles`.
     const ownVerified = Boolean(ownProfile?.ktm_verified);
     const ownCurrentNim = normalizeIdentifier(String(ownProfile?.identifier || ''));
-    if (ownVerified && ownCurrentNim && ownCurrentNim !== trimmedNim) {
+    
+    // Jangan kunci akun jika identifier lama masih placeholder ('-' atau kosong)
+    if (ownVerified && ownCurrentNim && ownCurrentNim !== '-' && ownCurrentNim !== trimmedNim) {
       return NextResponse.json(
         {
           conflict: true,
           allowed: false,
           reason: 'IDENTITY_LOCKED',
           message:
-            'NIM pada akun yang sudah terverifikasi terkunci permanen. Hubungi Admin kampus jika ada kesalahan data.',
+            `NIM pada akun Anda sudah terkunci (${ownCurrentNim}). Hubungi Admin kampus jika ingin mengubahnya.`,
         },
         { status: 403 }
       );

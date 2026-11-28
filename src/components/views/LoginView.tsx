@@ -82,8 +82,11 @@ function LoginViewInner() {
   }, [authLoading, currentUser, googleLoading, router, submitting]);
 
   const errorCode = searchParams.get('error');
+  const errorDetails = searchParams.get('details');
   const oauthErrorMessage = errorCode
-    ? OAUTH_ERROR_MESSAGES[errorCode] ?? 'Proses masuk gagal. Silakan coba lagi.'
+    ? (errorDetails
+        ? `${OAUTH_ERROR_MESSAGES[errorCode] ?? 'Proses masuk gagal.'} (${decodeURIComponent(errorDetails)})`
+        : OAUTH_ERROR_MESSAGES[errorCode] ?? 'Proses masuk gagal. Silakan coba lagi.')
     : null;
 
   const targetRedirectPath = (() => {

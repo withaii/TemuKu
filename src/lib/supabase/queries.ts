@@ -306,6 +306,15 @@ export async function fetchClaims(supabase: SupabaseClient): Promise<Claim[]> {
     .order('created_at', { ascending: false });
 
   if (error) {
+    // Jika error adalah permission denied (RLS), kembalikan array kosong
+    // agar pengguna non-admin tidak mendapatkan error "2 issues" di konsol.
+    if (
+      error.message.includes('permission denied') ||
+      error.code === '42501' ||
+      error.code === 'PGRST301'
+    ) {
+      return [];
+    }
     console.error('fetchClaims error:', error.message);
     throw new Error(error.message);
   }

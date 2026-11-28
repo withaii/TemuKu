@@ -6,12 +6,12 @@ import AppShell from '@/components/shell/AppShell';
 import { AppProvider } from '@/context/AppContext';
 
 export const metadata: Metadata = {
-  applicationName: 'Campus Lost & Found',
-  title: 'Campus Lost & Found',
-  description: 'Sistem Informasi Kehilangan & Temuan Barang Kampus',
+  applicationName: 'TemuKu',
+  title: 'TemuKu',
+  description: 'Sistem Informasi Kehilangan & Temuan Barang Kampus PNUP',
   appleWebApp: {
     capable: true,
-    title: 'Lost & Found',
+    title: 'TemuKu',
     statusBarStyle: 'default',
   },
   icons: {

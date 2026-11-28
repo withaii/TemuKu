@@ -1,5 +1,50 @@
 @import 'tailwindcss';
 
+/* ==========================================
+   TEMA NEOREALISM / NEUBRUTALISM PASTEL (ALA SAWERIA)
+   ========================================== */
+:root {
+  --neo-bg: #fffbf2;
+  --neo-surface: #ffffff;
+  --neo-ink: #1e1e1e;
+  --neo-coal: #26282b;
+  --neo-butter: #ffe58f;
+  --neo-mint: #b7f0d4;
+  --neo-peach: #ffc9c9;
+  --neo-sky: #cfe8ff;
+}
+
+.neo-card {
+  border: 2px solid var(--neo-ink);
+  box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.neo-card-sm {
+  border: 2px solid var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+.neo-btn {
+  border: 2px solid var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--neo-ink);
+}
+
+.neo-input {
+  border: 2px solid var(--neo-ink);
+  box-shadow: 2px 2px 0 var(--neo-ink);
+}
+
 /* Animasi masuk halus untuk modal & formulir. */
 @keyframes fadeIn {
   from {
@@ -19,6 +64,9 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fadeIn {
     animation: none;
+  }
+  .neo-btn {
+    transition: none;
   }
 }
 

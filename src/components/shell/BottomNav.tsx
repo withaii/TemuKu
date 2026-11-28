@@ -21,11 +21,10 @@ function BottomNavBar({ items }: { items: NavItem[] }) {
   return (
     <nav
       aria-label="Navigasi bawah"
-      className="fixed bottom-0 sm:bottom-4 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-6 py-2.5 flex items-center justify-between z-40 shadow-[0_-8px_30px_rgb(0,0,0,0.04)] sm:rounded-3xl sm:border sm:mb-2"
+      className="fixed bottom-0 sm:bottom-4 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#FFFBF2] border-t-2 border-[#1E1E1E] px-3 py-2 flex items-center justify-around z-40 sm:rounded-2xl sm:border-2 sm:shadow-[4px_4px_0_#1E1E1E] sm:mb-2"
     >
       {items.map((item) => {
         const Icon = item.icon;
-        const isUpload = item.key === 'upload';
 
         return (
           <button
@@ -33,24 +32,24 @@ function BottomNavBar({ items }: { items: NavItem[] }) {
             type="button"
             onClick={item.go}
             aria-current={item.isActive ? 'page' : undefined}
-            className={`flex flex-col items-center justify-center min-h-11 min-w-11 px-2 gap-1 rounded-xl transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
-              item.isActive ? NAV_ACCENT_TEXT[item.accent] : 'text-slate-600 hover:text-slate-900'
+            className={`flex flex-col items-center justify-center min-h-11 px-3 gap-0.5 rounded-xl transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E] ${
+              item.isActive ? 'text-[#1E1E1E]' : 'text-slate-500 hover:text-[#1E1E1E]'
             }`}
           >
-            {isUpload ? (
-              <div
-                className={`p-2 rounded-2xl ${
-                  item.isActive
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-700'
-                }`}
-              >
-                <Icon className="w-5 h-5" />
-              </div>
-            ) : (
-              <Icon className={`w-5 h-5 ${item.isActive ? 'fill-blue-600/10' : ''}`} />
-            )}
-            <span className={`text-[10px] font-black uppercase tracking-tighter ${isUpload ? 'mt-0.5' : ''}`}>
+            <div
+              className={`p-1.5 rounded-lg transition-all ${
+                item.isActive
+                  ? 'bg-[#FFE58F] border-2 border-[#1E1E1E] shadow-[2px_2px_0_#1E1E1E]'
+                  : ''
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+            </div>
+            <span
+              className={`text-[10px] font-black uppercase tracking-tighter leading-none ${
+                item.isActive ? NAV_ACCENT_TEXT : ''
+              }`}
+            >
               {item.label}
             </span>
           </button>

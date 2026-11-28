@@ -75,7 +75,7 @@ function NeedsLoginNotice() {
       <button
         type="button"
         onClick={() => router.push('/login')}
-        className="min-h-11 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm"
+        className="min-h-11 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
       >
         Ke Halaman Masuk
       </button>
@@ -390,9 +390,16 @@ function AccountSettingsForm({ user }: { user: UserProfile }) {
       const nimCheck = await nimCheckRes.json();
       if (!nimCheckRes.ok || !nimCheck.allowed) {
         setSubmitting(false);
+        const specificMessage =
+          nimCheck.message ||
+          (nimCheck.reason === 'NIM_ALREADY_REGISTERED'
+            ? 'Nomor identitas (NIM) ini sudah terdaftar di akun lain.'
+            : nimCheck.reason === 'PHONE_ALREADY_REGISTERED'
+            ? 'Nomor WhatsApp ini sudah terdaftar di akun lain.'
+            : nimCheck.error || 'Nomor identitas atau nomor WhatsApp sudah terdaftar di akun lain.');
         showToast(
           'Identitas Ditolak (1 Akun = 1 Identitas)',
-          nimCheck.message || 'Nomor identitas atau nomor WhatsApp sudah terdaftar di akun lain.',
+          specificMessage,
           'error'
         );
         return;
@@ -442,7 +449,7 @@ function AccountSettingsForm({ user }: { user: UserProfile }) {
   const deptLabel = isMahasiswa ? 'Program Studi / Jurusan' : 'Unit / Bagian / Prodi';
 
   return (
-    <div className="flex-1 p-4 space-y-4 lg:mx-auto lg:max-w-3xl">
+    <div className="flex-1 p-4 space-y-4 lg:w-full lg:max-w-none lg:p-0">
       {!mustReplacePassword && !isOnboarding && (
         <div className="flex items-center justify-between gap-2">
           <button
@@ -455,7 +462,7 @@ function AccountSettingsForm({ user }: { user: UserProfile }) {
           <button
             type="button"
             onClick={() => router.push('/klaim?tab=notifikasi')}
-            className="inline-flex items-center gap-1.5 min-h-11 text-xs font-bold text-blue-800 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl border border-blue-200 transition shadow-xs focus-visible:outline-2 focus-visible:outline-blue-700"
+            className="inline-flex items-center gap-1.5 min-h-11 text-xs font-bold text-blue-800 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl border border-blue-200 transition shadow-xs focus-visible:outline-2 focus-visible:outline-blue-700 lg:bg-[#CFE8FF] lg:hover:bg-[#B8DCFF] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
           >
             <Bell className="w-3.5 h-3.5" /> Pusat Pemberitahuan
           </button>
@@ -924,7 +931,7 @@ function AccountSettingsForm({ user }: { user: UserProfile }) {
         <button
           type="submit"
           disabled={submitting || scanningDoc}
-          className="w-full min-h-12 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-xs py-3.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2"
+          className="w-full min-h-12 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-xs py-3.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
         >
           {submitting ? (
             <>

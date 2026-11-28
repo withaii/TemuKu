@@ -237,7 +237,7 @@ function UploadFormInner({
   };
 
   return (
-    <div className="flex-1 p-4 space-y-4 lg:mx-auto lg:max-w-3xl">
+    <div className="flex-1 p-4 space-y-4 lg:mx-auto lg:w-full lg:max-w-4xl lg:p-0">
       <div className="flex items-center justify-between gap-2">
         <button
           type="button"
@@ -246,12 +246,12 @@ function UploadFormInner({
         >
           <ChevronLeft className="w-4 h-4" /> {isEditMode ? 'Kembali ke Detail' : 'Kembali'}
         </button>
-        <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-3 py-1 rounded-full">
+        <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-3 py-1 rounded-full lg:bg-[#CFE8FF] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E]">
           Pelapor: {currentUserName}
         </span>
       </div>
 
-      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E] lg:p-6">
         <h2 className="text-sm font-extrabold text-slate-900 mb-3">
           {isEditMode ? 'Sunting Laporan' : 'Lapor Barang'}
         </h2>
@@ -547,7 +547,7 @@ function UploadFormInner({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full min-h-12 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs py-3 rounded-xl shadow-md transition disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            className="w-full min-h-12 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs py-3 rounded-xl shadow-md transition disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             {isEditMode

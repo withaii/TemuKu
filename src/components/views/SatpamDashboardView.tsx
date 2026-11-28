@@ -158,18 +158,18 @@ export default function SatpamDashboardView() {
   };
 
   return (
-    <div className="flex-1 p-4 space-y-4 lg:mx-auto lg:max-w-6xl">
-      <div className="bg-emerald-800 rounded-2xl p-4 text-white shadow">
+    <div className="flex-1 p-4 space-y-4 lg:w-full lg:max-w-none lg:p-0">
+      <div className="bg-emerald-800 rounded-2xl p-4 text-white shadow lg:bg-[#B7F0D4] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E] lg:p-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-base font-extrabold">
               {currentUser?.name || 'Petugas Satpam'}
             </h2>
-            <p className="text-xs text-emerald-100">
+            <p className="text-xs text-emerald-100 lg:text-[#1E1E1E]/80">
               {currentUser?.department || 'Pos Satpam Kampus'}
             </p>
           </div>
-          <ShieldCheck className="w-8 h-8 text-emerald-200" />
+          <ShieldCheck className="w-8 h-8 text-emerald-200 lg:text-[#1E1E1E]" />
         </div>
       </div>
 
@@ -189,12 +189,12 @@ export default function SatpamDashboardView() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-slate-200 p-1 rounded-xl">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-slate-200 p-1 rounded-xl lg:bg-[#FFFBF2] lg:border-2 lg:border-[#1E1E1E] lg:p-1.5 lg:shadow-[3px_3px_0_#1E1E1E]">
         <button
           type="button"
           onClick={() => selectSubTab('TITIPAN')}
           className={`min-h-11 px-2 rounded-lg text-[11px] font-bold transition ${
-            satpamSubTab === 'TITIPAN' ? 'bg-white text-emerald-900 shadow-sm' : 'text-slate-700'
+            satpamSubTab === 'TITIPAN' ? 'bg-white text-emerald-900 shadow-sm lg:bg-[#B7F0D4] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-700 lg:text-[#1E1E1E]'
           }`}
         >
           Titipan ({titipanPendingCount})
@@ -203,7 +203,7 @@ export default function SatpamDashboardView() {
           type="button"
           onClick={() => selectSubTab('KLAIM')}
           className={`min-h-11 px-2 rounded-lg text-[11px] font-bold transition ${
-            satpamSubTab === 'KLAIM' ? 'bg-white text-emerald-900 shadow-sm' : 'text-slate-700'
+            satpamSubTab === 'KLAIM' ? 'bg-white text-emerald-900 shadow-sm lg:bg-[#B7F0D4] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-700 lg:text-[#1E1E1E]'
           }`}
         >
           Klaim ({pendingClaimCount})
@@ -213,8 +213,8 @@ export default function SatpamDashboardView() {
           onClick={() => selectSubTab('SERAH_TERIMA')}
           className={`min-h-11 px-2 rounded-lg text-[11px] font-bold transition ${
             satpamSubTab === 'SERAH_TERIMA'
-              ? 'bg-white text-emerald-900 shadow-sm'
-              : 'text-slate-700'
+              ? 'bg-white text-emerald-900 shadow-sm lg:bg-[#B7F0D4] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]'
+              : 'text-slate-700 lg:text-[#1E1E1E]'
           }`}
         >
           Serah Terima
@@ -224,8 +224,8 @@ export default function SatpamDashboardView() {
           onClick={() => selectSubTab('PENGADUAN')}
           className={`min-h-11 px-2 rounded-lg text-[11px] font-bold transition ${
             satpamSubTab === 'PENGADUAN'
-              ? 'bg-white text-emerald-900 shadow-sm'
-              : 'text-slate-700'
+              ? 'bg-white text-emerald-900 shadow-sm lg:bg-[#B7F0D4] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]'
+              : 'text-slate-700 lg:text-[#1E1E1E]'
           }`}
         >
           Pengaduan ({pendingComplaintCount})
@@ -236,7 +236,7 @@ export default function SatpamDashboardView() {
       {satpamSubTab === 'TITIPAN' && (
         <div className="space-y-3">
           {titipanItems.length === 0 ? (
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center space-y-2">
+            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center space-y-2 lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E]">
               <PackageCheck className="w-10 h-10 text-slate-400 mx-auto" />
               <p className="text-sm font-bold text-slate-900">Belum ada barang titipan</p>
               <p className="text-xs text-slate-600 max-w-sm mx-auto">
@@ -247,7 +247,7 @@ export default function SatpamDashboardView() {
             titipanItems.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5"
+                className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5 lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>

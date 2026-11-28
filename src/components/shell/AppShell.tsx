@@ -16,7 +16,7 @@ import OfflineStatusBar from '@/components/ui/OfflineStatusBar';
 // bilah atas, dan area konten selebar 1240px.
 export default function AppShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-slate-900 lg:bg-slate-100 font-sans text-slate-800">
+    <div className="min-h-screen bg-[#26282B] lg:bg-[#FFFBF2] font-sans text-[#1E1E1E]">
       <DesktopSidebar />
 
       <div className="flex min-h-screen flex-col lg:pl-[248px]">
@@ -25,7 +25,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <DesktopTopBar />
 
         <div className="flex flex-1 flex-col items-center py-0 sm:py-4 lg:block lg:py-0">
-          <div className="w-full max-w-md lg:mx-auto lg:max-w-[1240px] min-h-[calc(100vh-5rem)] lg:min-h-0 bg-slate-50 lg:bg-transparent pb-24 lg:pb-8 shadow-2xl lg:shadow-none relative flex flex-col sm:rounded-b-2xl lg:rounded-none overflow-x-clip border-x border-b border-slate-300 lg:border-x-0 lg:border-b-0">
+          <div className="w-full max-w-md lg:mx-auto lg:max-w-[1240px] min-h-[calc(100vh-5rem)] lg:min-h-0 bg-[#FFFBF2] lg:bg-transparent pb-24 lg:pb-8 relative flex flex-col sm:rounded-b-2xl lg:rounded-none overflow-x-clip border-x-2 border-b-2 border-[#1E1E1E] lg:border-x-0 lg:border-b-0">
             <ServiceWorkerRegistration />
             <ToastHost />
 

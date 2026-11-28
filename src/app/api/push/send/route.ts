@@ -3,7 +3,7 @@ import webpush from 'web-push';
 import { createClient as createAdminClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT } from '@/lib/push-server';
-import { getMemorySubscriptions, isAllowedPushEndpoint, removeMemoryEndpoints } from '../subscribe/route';
+import { getMemorySubscriptions, isAllowedPushEndpoint, removeMemoryEndpoints } from '@/lib/push-subscriptions';
 
 interface SendPayload {
   title: string;

@@ -121,25 +121,25 @@ export default function BerandaView() {
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-50 lg:bg-transparent">
+    <div className="flex-1 flex flex-col bg-[#FFFBF2] lg:bg-transparent">
       {/* Pencarian mobile */}
-      <div className="sticky top-0 z-20 bg-white px-4 py-3 border-b border-slate-200 shadow-sm lg:hidden">
+      <div className="sticky top-0 z-20 bg-[#FFFBF2] px-4 py-3 border-b-2 border-[#1E1E1E] lg:hidden">
         <div className="relative group">
-          <Search className="w-4 h-4 text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2 group-focus-within:text-blue-700 transition-colors pointer-events-none" />
+          <Search className="w-4 h-4 text-[#1E1E1E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari barang..."
             aria-label="Cari barang hilang atau temuan"
-            className="w-full min-h-11 pl-10 pr-12 py-2.5 bg-slate-100 border border-slate-200 rounded-2xl text-sm text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
+            className="w-full min-h-11 pl-10 pr-12 py-2.5 bg-white neo-input rounded-xl text-sm font-semibold text-[#1E1E1E] placeholder:text-slate-500 focus:outline-none focus:bg-[#FFFDF7] transition-all"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Hapus pencarian"
-              className="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-11 min-w-11 inline-flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-700"
+              className="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-11 min-w-11 inline-flex items-center justify-center text-[#1E1E1E] rounded-xl hover:bg-[#FFE58F] focus-visible:outline-2 focus-visible:outline-[#1E1E1E]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -152,22 +152,22 @@ export default function BerandaView() {
           <>
             {/* Hero Section */}
             <div className="px-4 py-3">
-              <div className="relative rounded-3xl overflow-hidden bg-blue-700 p-5 shadow-lg flex items-center justify-between">
+              <div className="relative rounded-2xl overflow-hidden bg-[#FFE58F] p-5 neo-card flex items-center justify-between">
                 <div className="relative z-10 space-y-2.5 max-w-[75%]">
-                  <h2 className="text-base font-extrabold text-white leading-tight">
+                  <h2 className="text-base font-black text-[#1E1E1E] leading-tight">
                     Temukan atau laporkan barang kampus
                   </h2>
                   <button
                     type="button"
                     onClick={navigateToReport}
-                    className="min-h-11 bg-white text-blue-900 text-xs font-bold px-4 py-2.5 rounded-xl shadow-md hover:bg-blue-50 transition active:scale-95 inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="min-h-11 bg-white hover:bg-[#FFFDF7] text-[#1E1E1E] text-xs font-black px-4 py-2.5 rounded-xl neo-btn inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E]"
                   >
                     <PackagePlus className="w-4 h-4" />
                     Lapor
                   </button>
                 </div>
-                <div className="w-16 h-16 opacity-20 shrink-0" aria-hidden="true">
-                  <PackageCheck className="w-full h-full text-white" />
+                <div className="w-16 h-16 shrink-0 rounded-2xl bg-white border-2 border-[#1E1E1E] shadow-[3px_3px_0_#1E1E1E] flex items-center justify-center" aria-hidden="true">
+                  <PackageCheck className="w-9 h-9 text-[#1E1E1E]" />
                 </div>
               </div>
             </div>
@@ -177,28 +177,28 @@ export default function BerandaView() {
             {/* Navigasi Kategori */}
             <div className="px-4 py-2">
               <div className="flex items-start justify-between mb-2 px-1">
-                <h3 className="text-xs font-bold text-slate-800 tracking-tight">Kategori</h3>
+                <h3 className="text-xs font-black text-[#1E1E1E] tracking-tight uppercase">Kategori</h3>
               </div>
-              <div className="flex gap-4 overflow-x-auto no-scrollbar py-2">
+              <div className="flex gap-3.5 overflow-x-auto no-scrollbar py-2 px-0.5">
                 {['Semua', ...categories].map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className="flex flex-col items-center gap-2 min-w-[64px] min-h-11 transition active:scale-90 focus-visible:outline-2 focus-visible:outline-blue-700 rounded-2xl"
+                    className="flex flex-col items-center gap-2 min-w-[64px] min-h-11 transition active:scale-95 focus-visible:outline-2 focus-visible:outline-[#1E1E1E] rounded-2xl"
                   >
                     <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center border-2 transition ${
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center border-2 border-[#1E1E1E] transition ${
                         selectedCategory === cat
-                          ? 'bg-blue-600 border-blue-600 text-white'
-                          : 'bg-white border-slate-200 text-slate-700'
+                          ? 'bg-[#FFE58F] text-[#1E1E1E] shadow-[3px_3px_0_#1E1E1E]'
+                          : 'bg-white text-[#1E1E1E] hover:bg-[#FFF5D6]'
                       }`}
                     >
                       {cat === 'Semua' ? <Package className="w-6 h-6" /> : getCategoryIcon(cat)}
                     </div>
                     <span
-                      className={`text-[11px] font-bold text-center leading-tight ${
-                        selectedCategory === cat ? 'text-blue-700' : 'text-slate-600'
+                      className={`text-[11px] font-extrabold text-center leading-tight ${
+                        selectedCategory === cat ? 'text-[#1E1E1E] underline decoration-2 underline-offset-4' : 'text-slate-700'
                       }`}
                     >
                       {cat === 'Identitas/KTM' ? 'Identitas' : cat}
@@ -210,26 +210,26 @@ export default function BerandaView() {
 
             {/* Pemilih Jenis Laporan (Ditemukan / Hilang) */}
             <div className="px-4 py-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3.5">
                 <button
                   type="button"
                   onClick={() => setFeedType('FOUND')}
-                  className={`relative overflow-hidden p-4 min-h-11 rounded-2xl border-2 transition-all text-left focus-visible:outline-2 focus-visible:outline-blue-700 ${
+                  className={`relative overflow-hidden p-4 min-h-11 rounded-2xl border-2 border-[#1E1E1E] transition-all text-left focus-visible:outline-2 focus-visible:outline-[#1E1E1E] ${
                     feedType === 'FOUND'
-                      ? 'bg-blue-50 border-blue-600 shadow-md ring-4 ring-blue-50'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
+                      ? 'bg-[#B7F0D4] shadow-[4px_4px_0_#1E1E1E]'
+                      : 'bg-white hover:bg-[#E7FAEE] shadow-[2px_2px_0_#1E1E1E]'
                   }`}
                 >
                   <div className="flex flex-col items-start gap-1">
                     <div
-                      className={`p-1.5 rounded-lg ${
-                        feedType === 'FOUND' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
+                      className={`p-1.5 rounded-lg border-2 border-[#1E1E1E] ${
+                        feedType === 'FOUND' ? 'bg-white text-[#1E1E1E]' : 'bg-[#B7F0D4] text-[#1E1E1E]'
                       }`}
                     >
                       <PackageCheck className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-black text-slate-900 mt-1">Ditemukan</span>
-                    <span className="text-[10px] font-bold text-slate-600">
+                    <span className="text-xs font-black text-[#1E1E1E] mt-1">Ditemukan</span>
+                    <span className="text-[11px] font-bold text-[#1E1E1E]/80">
                       {activeItems.filter((i) => i.type === 'FOUND').length} Item
                     </span>
                   </div>
@@ -238,22 +238,22 @@ export default function BerandaView() {
                 <button
                   type="button"
                   onClick={() => setFeedType('LOST')}
-                  className={`relative overflow-hidden p-4 min-h-11 rounded-2xl border-2 transition-all text-left focus-visible:outline-2 focus-visible:outline-blue-700 ${
+                  className={`relative overflow-hidden p-4 min-h-11 rounded-2xl border-2 border-[#1E1E1E] transition-all text-left focus-visible:outline-2 focus-visible:outline-[#1E1E1E] ${
                     feedType === 'LOST'
-                      ? 'bg-rose-50 border-rose-600 shadow-md ring-4 ring-rose-50'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
+                      ? 'bg-[#FFC9C9] shadow-[4px_4px_0_#1E1E1E]'
+                      : 'bg-white hover:bg-[#FFE8E8] shadow-[2px_2px_0_#1E1E1E]'
                   }`}
                 >
                   <div className="flex flex-col items-start gap-1">
                     <div
-                      className={`p-1.5 rounded-lg ${
-                        feedType === 'LOST' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600'
+                      className={`p-1.5 rounded-lg border-2 border-[#1E1E1E] ${
+                        feedType === 'LOST' ? 'bg-white text-[#1E1E1E]' : 'bg-[#FFC9C9] text-[#1E1E1E]'
                       }`}
                     >
                       <Search className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-black text-slate-900 mt-1">Hilang</span>
-                    <span className="text-[10px] font-bold text-slate-600">
+                    <span className="text-xs font-black text-[#1E1E1E] mt-1">Hilang</span>
+                    <span className="text-[11px] font-bold text-[#1E1E1E]/80">
                       {activeItems.filter((i) => i.type === 'LOST').length} Item
                     </span>
                   </div>
@@ -264,21 +264,21 @@ export default function BerandaView() {
             {/* Filter Lokasi Cepat Kampus */}
             <div className="px-4 py-2">
               <div className="flex items-center justify-between mb-1.5 px-0.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                  <Building2 className="w-3.5 h-3.5 text-blue-700" />
+                <div className="flex items-center gap-1.5 text-xs font-black text-[#1E1E1E] uppercase">
+                  <Building2 className="w-3.5 h-3.5 text-[#1E1E1E]" />
                   <span>Titik Lokasi Kampus</span>
                 </div>
                 {selectedLocation !== 'Semua' && (
                   <button
                     type="button"
                     onClick={() => setSelectedLocation('Semua')}
-                    className="min-h-11 px-2 text-xs font-bold text-blue-700 hover:text-blue-800 inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-blue-700 rounded-lg"
+                    className="min-h-11 px-2 text-xs font-black text-[#1E1E1E] underline decoration-2 underline-offset-2 inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-[#1E1E1E] rounded-lg"
                   >
                     Reset Lokasi
                   </button>
                 )}
               </div>
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 px-0.5">
                 {['Semua', ...locations].map((loc) => {
                   const count =
                     loc === 'Semua'
@@ -299,18 +299,18 @@ export default function BerandaView() {
                       key={loc}
                       type="button"
                       onClick={() => setSelectedLocation(loc)}
-                      className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-blue-700 ${
+                      className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition border-2 border-[#1E1E1E] flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#1E1E1E] ${
                         selectedLocation === loc
-                          ? 'bg-blue-600 border-blue-600 text-white shadow-xs'
-                          : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300'
+                          ? 'bg-[#CFE8FF] text-[#1E1E1E] shadow-[3px_3px_0_#1E1E1E]'
+                          : 'bg-white text-[#1E1E1E] hover:bg-[#EEF6FF]'
                       }`}
                     >
                       <span>{loc}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+                        className={`text-[10px] px-1.5 py-0.5 rounded-full font-black border border-[#1E1E1E] ${
                           selectedLocation === loc
-                            ? 'bg-white/20 text-white'
-                            : 'bg-slate-100 text-slate-700'
+                            ? 'bg-white text-[#1E1E1E]'
+                            : 'bg-[#FFFBF2] text-[#1E1E1E]'
                         }`}
                       >
                         {count}
@@ -320,11 +320,11 @@ export default function BerandaView() {
                 })}
               </div>
               {nearestPostInfo && (
-                <div className="mt-2 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-blue-900 flex items-center justify-between gap-2">
+                <div className="mt-2 px-3.5 py-2.5 rounded-xl bg-[#CFE8FF] border-2 border-[#1E1E1E] shadow-[3px_3px_0_#1E1E1E] text-[11px] text-[#1E1E1E] flex items-center justify-between gap-2">
                   <span>
                     Pos Satpam terdekat: <strong>{nearestPostInfo.path[nearestPostInfo.path.length - 1]}</strong>
                   </span>
-                  <span className="font-bold whitespace-nowrap">
+                  <span className="font-black whitespace-nowrap bg-white px-2 py-0.5 rounded-lg border border-[#1E1E1E]">
                     ~{nearestPostInfo.totalDistanceMeters} m
                   </span>
                 </div>
@@ -395,8 +395,8 @@ export default function BerandaView() {
               ))}
             </div>
           ) : filteredItems.length === 0 ? (
-            <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-slate-200 shadow-sm space-y-4">
-              <div className="w-16 h-16 rounded-3xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto shadow-inner">
+            <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-slate-200 shadow-sm space-y-4 lg:rounded-2xl lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E]">
+              <div className="w-16 h-16 rounded-3xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto shadow-inner lg:rounded-2xl lg:bg-[#CFE8FF] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]">
                 <PackageSearch className="w-8 h-8 stroke-[1.75]" />
               </div>
               <div className="space-y-1 max-w-sm mx-auto">
@@ -425,7 +425,7 @@ export default function BerandaView() {
                       setSelectedLocation('Semua');
                       setSelectedCategory('Semua');
                     }}
-                    className="min-h-11 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center gap-1.5"
+                    className="min-h-11 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center gap-1.5 lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Reset Semua Filter
@@ -449,7 +449,7 @@ export default function BerandaView() {
                 return (
                   <div
                     key={item.id}
-                    className="relative flex flex-col bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 group overflow-hidden"
+                    className="relative flex flex-col bg-white rounded-2xl neo-card hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#1E1E1E] transition-all duration-200 group overflow-hidden"
                   >
                     {/* Kontrol sensor publik khusus Admin/Satpam (saudara tombol kartu agar tidak nested button) */}
                     {canModerateSensitivity && (

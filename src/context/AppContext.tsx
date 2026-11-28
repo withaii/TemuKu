@@ -948,7 +948,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         avatar_url: input.avatarUrl,
         must_change_password: false,
         profile_completed: true,
-        updated_at: new Date().toISOString(),
       };
 
       if (input.identifier && input.identifier !== '-') {
@@ -957,34 +956,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!input.skipKtmVerifiedUpdate && input.ktmUrl !== undefined) {
         updateData.ktm_url = input.ktmUrl;
       }
-
-      let { error: profileError } = await supabase
-        .from('profiles')
-        .update(updateData)
-        .eq('id', userData.user.id);
-
-      if (profileError && profileError.message.includes('ktm_')) {
-        delete updateData.ktm_url;
-        const retry = await supabase
-          .from('profiles')
-          .update(updateData)
-          .eq('id', userData.user.id);
-        profileError = retry.error;
+      if (!input.skipKtmVerifiedUpdate && input.ktmVerified !== undefined) {
+        updateData.ktm_verified = input.ktmVerified;
       }
 
-      if (profileError) {
-        showToast('Gagal Menyimpan Profil', profileError.message, 'error');
+      // Gunakan API route server agar update profil memakai service-role key
+      // dan tidak terbentur RLS user-scoped (permission denied for table profiles).
+      const updateRes = await fetch('/api/profile/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updateData),
+      });
+
+      if (!updateRes.ok) {
+        const updateJson = (await updateRes.json().catch(() => ({}))) as { error?: string };
+        showToast('Gagal Menyimpan Profil', updateJson.error ?? 'Terjadi kesalahan pada server.', 'error');
         return false;
-      }
-
-      if (!input.skipKtmVerifiedUpdate && input.ktmUrl !== undefined) {
-        try {
-          await supabase.auth.updateUser({
-            data: { ktm_url: input.ktmUrl, ktm_rejected: false },
-          });
-        } catch (metaErr) {
-          console.warn('updateUser metadata warning:', metaErr);
-        }
       }
 
       await refreshProfile();

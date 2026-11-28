@@ -64,18 +64,18 @@ export default function PengaduanView() {
   };
 
   return (
-    <div className="flex-1 p-4 space-y-4 lg:mx-auto lg:max-w-5xl">
-      <div className="bg-blue-700 rounded-2xl p-4 text-white shadow">
+    <div className="flex-1 p-4 space-y-4 lg:mx-auto lg:w-full lg:max-w-5xl lg:p-0">
+      <div className="bg-blue-700 rounded-2xl p-4 text-white shadow lg:bg-[#CFE8FF] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E] lg:p-6">
         <h1 className="text-base font-black">
           Pengaduan Kampus
         </h1>
-        <p className="text-xs text-blue-100 mt-0.5">
+        <p className="text-xs text-blue-100 mt-0.5 lg:text-[#1E1E1E]/80">
           Laporkan masalah fasilitas, keamanan, atau kebersihan kampus.
         </p>
       </div>
 
       <div
-        className={`grid gap-1 bg-slate-200 p-1 rounded-xl ${
+        className={`grid gap-1 bg-slate-200 p-1 rounded-xl lg:bg-[#FFFBF2] lg:border-2 lg:border-[#1E1E1E] lg:p-1.5 lg:shadow-[3px_3px_0_#1E1E1E] ${
           isStaff ? 'grid-cols-3' : 'grid-cols-2'
         }`}
       >
@@ -84,7 +84,7 @@ export default function PengaduanView() {
             type="button"
             onClick={() => setTab('ANTREAN')}
             className={`min-h-11 px-1 rounded-lg text-[11px] font-bold transition ${
-              tab === 'ANTREAN' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600'
+              tab === 'ANTREAN' ? 'bg-white text-blue-800 shadow-sm lg:bg-[#FFE58F] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-600 lg:text-[#1E1E1E]'
             }`}
           >
             Antrean Masuk
@@ -94,7 +94,7 @@ export default function PengaduanView() {
           type="button"
           onClick={() => setTab('BUAT')}
           className={`min-h-11 px-1 rounded-lg text-[11px] font-bold transition ${
-            tab === 'BUAT' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600'
+            tab === 'BUAT' ? 'bg-white text-blue-800 shadow-sm lg:bg-[#FFE58F] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-600 lg:text-[#1E1E1E]'
           }`}
         >
           Buat Pengaduan
@@ -103,7 +103,7 @@ export default function PengaduanView() {
           type="button"
           onClick={() => setTab('RIWAYAT')}
           className={`min-h-11 px-1 rounded-lg text-[11px] font-bold transition ${
-            tab === 'RIWAYAT' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600'
+            tab === 'RIWAYAT' ? 'bg-white text-blue-800 shadow-sm lg:bg-[#FFE58F] lg:text-[#1E1E1E] lg:border-2 lg:border-[#1E1E1E] lg:shadow-[2px_2px_0_#1E1E1E]' : 'text-slate-600 lg:text-[#1E1E1E]'
           }`}
         >
           Riwayat Saya
@@ -115,7 +115,7 @@ export default function PengaduanView() {
       {tab === 'BUAT' && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5"
+          className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5 lg:border-2 lg:border-[#1E1E1E] lg:shadow-[4px_4px_0_#1E1E1E] lg:p-6"
         >
           <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 border-b border-slate-100 pb-2">
             <ClipboardList className="w-4 h-4 text-blue-700" />
@@ -226,7 +226,7 @@ export default function PengaduanView() {
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
-            className="min-h-11 w-full bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition active:scale-95"
+            className="min-h-11 w-full bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition active:scale-95 lg:bg-[#FFE58F] lg:hover:bg-[#FFD666] lg:text-[#1E1E1E] lg:font-black lg:border-2 lg:border-[#1E1E1E] lg:shadow-[3px_3px_0_#1E1E1E]"
           >
             <Send className="w-4 h-4" />
             {submitting ? 'Mengirim...' : 'Kirim Pengaduan'}
