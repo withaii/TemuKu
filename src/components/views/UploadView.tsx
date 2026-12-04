@@ -12,6 +12,11 @@ interface UploadViewProps {
   editItemId?: string;
 }
 
+function toLocalDateTimeInputValue(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export default function UploadView({ editItemId }: UploadViewProps) {
   const router = useRouter();
   const {
@@ -137,12 +142,19 @@ function UploadFormInner({
 
   const [uploadForm, setUploadForm] = useState<UploadFormState>(() => {
     if (editingItem) {
+      const parsedDate = new Date(editingItem.date);
+      const fallbackDate = new Date(editingItem.createdAtIso);
+      const initialDatetime = !Number.isNaN(parsedDate.getTime())
+        ? toLocalDateTimeInputValue(parsedDate)
+        : !Number.isNaN(fallbackDate.getTime())
+          ? toLocalDateTimeInputValue(fallbackDate)
+          : '';
       return {
         type: editingItem.type,
         title: editingItem.title,
         category: editingItem.category,
         location: editingItem.location,
-        datetime: editingItem.date,
+        datetime: initialDatetime,
         description: editingItem.description,
         storageType: editingItem.storageType === 'NONE' ? 'SATPAM' : editingItem.storageType,
         securityPost:
@@ -183,10 +195,7 @@ function UploadFormInner({
           ? prev
           : {
               ...prev,
-              datetime:
-                'Hari ini, ' +
-                new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) +
-                ' WIB',
+              datetime: toLocalDateTimeInputValue(new Date()),
             }
       );
     }, 0);
@@ -215,10 +224,15 @@ function UploadFormInner({
     e.preventDefault();
     if (isSubmitting) return;
     setIsSubmitting(true);
+    const parsedDate = uploadForm.datetime ? new Date(uploadForm.datetime) : new Date();
+    const isoDatetime = Number.isNaN(parsedDate.getTime())
+      ? new Date().toISOString()
+      : parsedDate.toISOString();
     const normalizedForm: UploadFormState = {
       ...uploadForm,
       category: effectiveCategory,
       location: effectiveLocation,
+      datetime: isoDatetime,
     };
     try {
       if (isEditMode && editItemId) {
@@ -356,11 +370,10 @@ function UploadFormInner({
             </label>
             <input
               id="upload-datetime"
-              type="text"
+              type="datetime-local"
               required
               value={uploadForm.datetime}
               onChange={(e) => setUploadForm({ ...uploadForm, datetime: e.target.value })}
-              placeholder="Contoh: Hari ini, 14:00 WIB"
               className="w-full min-h-11 px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
           </div>

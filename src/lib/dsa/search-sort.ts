@@ -116,6 +116,15 @@ function mergeArrays<T>(
   return result;
 }
 
+function getItemTimestampMs(item: Item): number {
+  const incidentMs = Date.parse(item.date);
+  if (!Number.isNaN(incidentMs)) {
+    return incidentMs;
+  }
+  const createdMs = Date.parse(item.createdAtIso);
+  return Number.isNaN(createdMs) ? 0 : createdMs;
+}
+
 /**
  * Mengurutkan daftar barang menggunakan Merge Sort sesuai mode pengurutan.
  */
@@ -123,14 +132,14 @@ export function sortItems(items: Item[], mode: ItemSortMode): Item[] {
   return mergeSortByComparator(items, (a, b) => {
     switch (mode) {
       case 'TERLAMA':
-        return a.createdAtIso.localeCompare(b.createdAtIso);
+        return getItemTimestampMs(a) - getItemTimestampMs(b);
       case 'JUDUL_AZ':
         return a.title.localeCompare(b.title, 'id');
       case 'JUDUL_ZA':
         return b.title.localeCompare(a.title, 'id');
       case 'TERBARU':
       default:
-        return b.createdAtIso.localeCompare(a.createdAtIso);
+        return getItemTimestampMs(b) - getItemTimestampMs(a);
     }
   });
 }

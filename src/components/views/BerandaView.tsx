@@ -39,6 +39,20 @@ import {
 } from '@/lib/dsa';
 import type { Item } from '@/types';
 
+function formatIncidentDate(dateStr: string): string {
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) {
+    return dateStr;
+  }
+  return parsed.toLocaleString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 // Beranda: pencarian & filter daftar barang ditemukan/hilang.
 export default function BerandaView() {
   const router = useRouter();
@@ -546,7 +560,7 @@ export default function BerandaView() {
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-1 text-[11px] font-bold text-slate-600">
                               <Clock className="w-3 h-3 shrink-0" />
-                              <span>{item.date.split(',')[0]}</span>
+                              <span>{formatIncidentDate(item.date)}</span>
                             </div>
                           </div>
                         </div>
